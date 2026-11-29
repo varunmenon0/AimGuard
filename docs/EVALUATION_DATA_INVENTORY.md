@@ -69,3 +69,8 @@ The subsequent [identity audit](IDENTITY_AUDIT.md) verifies the seven short-only
 exclusions and selects six legitimate and one cheating source-labeled target
 across seven disjoint matches. These remain unscored candidates pending a
 separately bound evaluation protocol; the strict inventory above is historical.
+
+The [November 28 metadata audit](FRESH_EVALUATION_AUDIT.md) supersedes this
+historical availability count. It includes later evaluations and interface runs,
+checks already-downloaded unextracted archive entries, and produces an unscored,
+unreserved preview of 37 legitimate-labeled players in 20 disjoint matches.
