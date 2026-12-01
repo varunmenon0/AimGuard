@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/LaihoE/demoparser",
+  "build_source": "https://github.com/plbro/CS2-Analayzer/tree/main/vendor/demoparser2",
+  "license": "MIT",
+  "scope": "Browser metadata inspection only; not a replacement for the frozen native detector parser.",
+  "files": {
+    "demoparser2_bg.wasm": "65d88a295003669620f875b05fe70a2d3cb58776df1b0e1785095a246dd37399",
+    "wasm-build.patch": "875dd5b4105d30fa6ccbb2f3e5838e08154a02d06c920556864c72a69311df91",
+    "LICENSE": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde",
+    "demoparser2.js": "2a2c9459c2211a726ddf5c39011d67a1cc74fc64b0a14f09d200ff02cb5ed769",
+    "BUILD.md": "c453a467b8f5ed4ca1614297cf15ab15c8e2128b25b1c3f443a6a65e2f342608"
+  }
+}

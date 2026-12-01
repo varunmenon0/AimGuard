@@ -37,3 +37,6 @@ outputs/
 # CS2 replay data
 data/
 *.dem
+
+# Hosting account links (local only)
+.vercel/

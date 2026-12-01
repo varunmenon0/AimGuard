@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AimGuard — local CS2 replay analysis, aim trajectories and evidence-based player review."
+    />
+    <meta name="theme-color" content="#101719" />
+    <title>AimGuard — CS2 replay analysis</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="wordmark" href="#" aria-label="AimGuard home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 24 16 5l11 19M10 20h12M10 28h12" /></svg
+        >aimguard</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#workspace">Workspace</a><a href="#inspect">Try the parser</a
+        ><a href="#get-started">Get started</a
+        ><a class="nav-github" href="https://github.com/varunmenon0/AimGuard"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CS2 REPLAY ANALYSIS · LOCAL FIRST</p>
+          <h1>Understand the aim.<br /><span>Keep the evidence.</span></h1>
+          <p class="intro">
+            A focused workspace for reviewing CS2 demos. Follow view angles,
+            inspect combat windows and see what drives a player's review score.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#inspect">Inspect a demo</a
+            ><a class="button secondary" href="#workspace"
+              >Explore the workspace</a
+            >
+          </div>
+          <p class="quiet">
+            Your files stay on your computer. No account required.
+          </p>
+        </div>
+        <div class="hero-aside">
+          <span class="aside-label">THE REVIEW WORKFLOW</span>
+          <div>
+            <span>Read the recording</span>
+            <p>Players, rounds and recorded events.</p>
+          </div>
+          <div>
+            <span>Follow the trajectories</span>
+            <p>View angles, alignment and relative motion.</p>
+          </div>
+          <div>
+            <span>Review the evidence</span>
+            <p>Individual players or a complete match.</p>
+          </div>
+        </div>
+      </section>
+      <section id="workspace" class="workspace-section">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">INSIDE AIMGUARD</p>
+            <h2>One recording. A closer look.</h2>
+          </div>
+          <div
+            class="preview-tabs"
+            role="tablist"
+            aria-label="Workspace previews"
+          >
+            <button
+              role="tab"
+              aria-selected="true"
+              data-image="01-workspace.png"
+            >
+              Workspace</button
+            ><button
+              role="tab"
+              aria-selected="false"
+              data-image="02-history.png"
+            >
+              History</button
+            ><button
+              role="tab"
+              aria-selected="false"
+              data-image="03-legitimate-review.png"
+            >
+              Player review</button
+            ><button
+              role="tab"
+              aria-selected="false"
+              data-image="04-cheating-review.png"
+            >
+              Flagged review
+            </button>
+          </div>
+        </div>
+        <figure class="app-preview">
+          <div class="window-bar">
+            <span class="window-title">AimGuard / local workspace</span
+            ><span>REAL INTERFACE PREVIEW</span>
+          </div>
+          <button id="expand-preview" aria-label="Enlarge interface preview">
+            <img
+              id="preview-image"
+              src="./assets/01-workspace.png"
+              alt="AimGuard replay library and player selection"
+              width="1440"
+              height="1243"
+            />
+          </button>
+        </figure>
+        <p id="preview-caption" class="caption">
+          The local app's replay library and player selection. These published
+          examples use anonymized names and filenames.
+        </p>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-icon">⌁</span>
+            <h3>Recorded trajectories</h3>
+            <p>
+              Explore view angles, angular speed and opponent geometry around
+              individual combat windows.
+            </p>
+          </article>
+          <article>
+            <span class="feature-icon">▤</span>
+            <h3>A complete match view</h3>
+            <p>
+              Review every human player in the local app, with individual
+              evidence and a saved match summary.
+            </p>
+          </article>
+          <article>
+            <span class="feature-icon">↧</span>
+            <h3>Evidence you can keep</h3>
+            <p>
+              Reopen local history and export a self-contained evidence report.
+              A review flag is a prompt to investigate.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="inspect" class="inspector-section">
+        <div class="inspector-copy">
+          <p class="eyebrow">RUNS IN THIS BROWSER</p>
+          <h2>Start with your recording.</h2>
+          <p>
+            Read a demo's map, player roster and event counts directly on your
+            device. No installation. No file upload.
+          </p>
+          <div class="scope-note">
+            <strong>Browser inspection, local-app detection.</strong>
+            <p>
+              This website currently inspects demo metadata. Aim scoring and
+              trajectory analysis remain in the local app while the browser
+              analysis pipeline is being adapted and checked.
+            </p>
+          </div>
+        </div>
+        <div class="inspector-panel">
+          <label
+            class="drop-zone"
+            id="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Choose a CS2 demo file"
+            ><input id="demo-file" type="file" accept=".dem" hidden /><span
+              class="file-symbol"
+              aria-hidden="true"
+              >◫</span
+            ><strong>Drop a CS2 demo here</strong
+            ><span>or choose a .dem file</span
+            ><small>Desktop browsers · up to 512 MiB</small></label
+          >
+          <div
+            class="inspector-status"
+            id="status"
+            role="status"
+            aria-live="polite"
+          >
+            Your recording is processed locally in a background worker.
+          </div>
+          <button id="cancel" class="text-button" hidden>
+            Cancel inspection
+          </button>
+          <div id="demo-result" hidden>
+            <div class="result-heading">
+              <h3 id="demo-map"></h3>
+              <span id="demo-name"></span>
+            </div>
+            <div id="event-counts" class="event-counts"></div>
+            <p class="roster-title">RECORDED HUMAN PLAYERS</p>
+            <ul id="demo-players" class="demo-players"></ul>
+            <p class="caption">
+              This is a roster inspection, not a cheating verdict. Bots are
+              excluded. No review score has been computed.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="get-started" class="getting-started">
+        <div>
+          <p class="eyebrow">THE FULL LOCAL WORKSPACE</p>
+          <h2>Ready to review the evidence?</h2>
+          <p>
+            Use the current app for player scoring, complete-match analysis,
+            interactive curves and evidence exports. Its engine runs on your
+            computer.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button primary"
+              href="https://github.com/varunmenon0/AimGuard/blob/main/docs/INSTALL.md"
+              >Get the local app</a
+            ><a
+              class="button secondary"
+              href="http://127.0.0.1:8765/"
+              target="_blank"
+              rel="noreferrer"
+              >Open installed workspace</a
+            >
+          </div>
+          <p class="quiet">
+            The installed workspace must already be running to open it.
+          </p>
+        </div>
+        <div class="development-note">
+          <span class="aside-label">APP FIRST, WEBSITE SECOND</span>
+          <p>
+            The local browser app is the primary version. New analysis features
+            are built and tested there first, then brought to this website.
+          </p>
+          <p>
+            Browser-only detection is the next porting milestone. Replay
+            navigation to suspicious moments is planned, not available yet.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="wordmark" href="#">aimguard</a><span>Built by Varun Menon</span
+      ><a href="https://github.com/varunmenon0/AimGuard">Source code</a
+      ><a href="./vendor/demoparser2/LICENSE">Parser license</a>
+    </footer>
+    <dialog id="image-dialog">
+      <button id="close-image" aria-label="Close preview">×</button
+      ><img id="full-image" alt="Enlarged AimGuard interface" />
+    </dialog>
+  </body>
+</html>
