@@ -229,3 +229,34 @@ test("HTML evidence escapes replay identities and includes every trajectory view
   assert.equal((html.match(/<svg /g) || []).length, 4);
   assert.ok(!html.includes("NaN"));
 });
+
+test("clear history removes saved evidence atomically, preserves replays, and refuses active jobs", async () => {
+  const replays = await store.api("/api/replays");
+  const previous = (await store.api("/api/jobs")).find(
+    (j) => j.status === "completed",
+  );
+  assert.ok(await store.evidenceResult(previous.id));
+  behavior = "hold";
+  const pending = await store.api("/api/analyses", {
+    method: "POST",
+    body: JSON.stringify({
+      replay_id: replays[0].id,
+      steamid: players[0].steamid,
+    }),
+  });
+  await assert.rejects(
+    store.api("/api/history/clear", { method: "POST" }),
+    /running/,
+  );
+  await store.api(`/api/jobs/${pending.id}/cancel`, { method: "POST" });
+  await until(async () => live === 0);
+  await store.api("/api/history/clear", { method: "POST" });
+  assert.deepEqual(await store.api("/api/jobs"), []);
+  assert.deepEqual(await store.api("/api/matches"), []);
+  assert.equal((await store.api("/api/replays")).length, replays.length);
+  assert.equal(await store.evidenceResult(previous.id), undefined);
+  const reopened = await import("../../ui/src/browser-store.js?after-clear");
+  assert.deepEqual(await reopened.api("/api/jobs"), []);
+  assert.equal(await reopened.evidenceResult(previous.id), undefined);
+  assert.equal((await reopened.api("/api/replays")).length, replays.length);
+});

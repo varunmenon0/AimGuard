@@ -62,7 +62,7 @@ export function JobTable({ jobs, onOpen }) {
   );
 }
 
-export function HistoryPage({ jobs, onOpen, onNew }) {
+export function HistoryPage({ jobs, onOpen, onNew, onClear, clearing, clearDisabled }) {
   const [query, setQuery] = useState(""),
     [filter, setFilter] = useState("all");
   const filtered = jobs.filter(
@@ -84,9 +84,25 @@ export function HistoryPage({ jobs, onOpen, onNew }) {
           </h1>
           <p>Revisit the evidence. Every run keeps its own report.</p>
         </div>
-        <button className="button primary" onClick={onNew}>
-          <Plus size={16} /> New review
-        </button>
+        <div className="history-actions">
+          {onClear && (
+            <button
+              className="button secondary"
+              onClick={onClear}
+              disabled={clearing || clearDisabled || !jobs.length}
+              title={
+                clearDisabled
+                  ? "Finish or cancel running analyses first"
+                  : "Remove saved analyses and evidence from this browser"
+              }
+            >
+              {clearing ? "Clearing…" : "Clear history"}
+            </button>
+          )}
+          <button className="button primary" onClick={onNew}>
+            <Plus size={16} /> New review
+          </button>
+        </div>
       </div>
       <section className="panel history-panel">
         <div className="history-controls">

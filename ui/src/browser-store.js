@@ -6,7 +6,8 @@ let db,
 const files = new Map(),
   reports = new Map();
 let active = null,
-  processing = false;
+  processing = false,
+  clearingHistory = false;
 const terminal = ["completed", "failed", "cancelled", "interrupted"];
 function transaction(mode, fn) {
   return new Promise((resolve, reject) => {
@@ -227,6 +228,7 @@ async function processQueue() {
       job.status = "running";
       job.message = "Opening the recording on this device…";
       await save();
+      if (job.status !== "running") continue;
       const task = runWorker(
         files.get(job.replay_id),
         job.steamid,
@@ -277,6 +279,35 @@ export async function api(path, options = {}) {
       storage: "Only this browser on this device",
       max_file_bytes: 512 * 1024 ** 2,
     };
+  if (path === "/api/history/clear" && options.method === "POST") {
+    if (
+      processing ||
+      clearingHistory ||
+      state.jobs.some((j) => !terminal.includes(j.status))
+    )
+      throw Error(
+        "Wait for running analyses to finish or cancel them before clearing history.",
+      );
+    clearingHistory = true;
+    try {
+      const next = { ...state, jobs: [], matches: [] };
+      await transaction("readwrite", (store) => {
+        const request = store.openCursor();
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) return;
+          if (String(cursor.key).startsWith("report:")) cursor.delete();
+          cursor.continue();
+        };
+        store.put(next, "state");
+      });
+      state = next;
+      reports.clear();
+      return { cleared: true };
+    } finally {
+      clearingHistory = false;
+    }
+  }
   if (path === "/api/replays") return state.replays;
   if (path === "/api/replays/refresh") return { count: state.replays.length };
   if (path === "/api/jobs") return [...state.jobs];
@@ -292,6 +323,7 @@ export async function api(path, options = {}) {
     path === "/api/analyses" ||
     (path === "/api/matches" && options.method === "POST")
   ) {
+    if (clearingHistory) throw Error("History is being cleared. Please try again.");
     const replay = state.replays.find((r) => r.id === body.replay_id);
     if (!replay || !files.has(replay.id))
       throw Error(

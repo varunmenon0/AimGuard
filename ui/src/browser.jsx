@@ -23,6 +23,7 @@ import "./style.css";
 import "./browser.css";
 setApiTransport(api);
 function App() {
+  const [clearing, setClearing] = useState(false);
   const importController = useRef(null);
   const sampleLoaded = useRef(false);
   const [boot, setBoot] = useState(null),
@@ -128,6 +129,25 @@ function App() {
       setImporting(false);
     }
   };
+  const clearHistory = async () => {
+    if (
+      !window.confirm(
+        "Clear all analysis history and saved evidence in this browser? This cannot be undone. Your replay library and included sample will stay available.",
+      )
+    )
+      return;
+    setClearing(true);
+    try {
+      await api("/api/history/clear", { method: "POST" });
+      setActiveId(null);
+      await refresh();
+      setToast("Analysis history cleared.");
+    } catch (e) {
+      setToast(e.message);
+    } finally {
+      setClearing(false);
+    }
+  };
   const start = async (all = false) => {
     setStarting(true);
     try {
@@ -228,7 +248,14 @@ function App() {
               )}
             </div>
           ) : page === "history" ? (
-            <HistoryPage jobs={items} onOpen={open} onNew={newReview} />
+            <HistoryPage
+              jobs={items}
+              onOpen={open}
+              onNew={newReview}
+              onClear={clearHistory}
+              clearing={clearing}
+              clearDisabled={jobs.some((j) => ["queued", "running"].includes(j.status))}
+            />
           ) : page === "settings" ? (
             <>
               <div className="page-heading">
