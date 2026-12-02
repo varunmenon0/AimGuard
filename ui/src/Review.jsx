@@ -25,6 +25,8 @@ export default function Review({
   onBack,
   onCancel,
   backLabel = "Replay workspace",
+  onExport,
+  onReport,
 }) {
   const [evidence, setEvidence] = useState(null),
     [windowId, setWindowId] = useState(null),
@@ -189,9 +191,15 @@ export default function Review({
             <MapPin size={14} />
             {job.map || "CS2"}
           </span>
-          <a className="button secondary" href={`/exports/${job.id}`}>
-            <ArrowDownToLine size={15} /> Export evidence
-          </a>
+          {onExport ? (
+            <button className="button secondary" onClick={onExport}>
+              <ArrowDownToLine size={15} /> Export evidence
+            </button>
+          ) : (
+            <a className="button secondary" href={`/exports/${job.id}`}>
+              <ArrowDownToLine size={15} /> Export evidence
+            </a>
+          )}
         </div>
       </div>
       <section className={`decision-panel ${kind}`}>
@@ -444,14 +452,20 @@ export default function Review({
             Contributions are signed model values. The review score is not a cheating
             probability.
           </p>
-          <a
-            className="evidence-link"
-            href={`/reports/${job.id}/analysis/review.html`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open full evidence report <ArrowUpRight size={15} />
-          </a>
+          {onReport ? (
+            <button className="evidence-link" onClick={onReport}>
+              Download full evidence report <ArrowUpRight size={15} />
+            </button>
+          ) : (
+            <a
+              className="evidence-link"
+              href={`/reports/${job.id}/analysis/review.html`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open full evidence report <ArrowUpRight size={15} />
+            </a>
+          )}
         </aside>
       </div>
       <div className="review-source">

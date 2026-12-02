@@ -1,0 +1,85 @@
+.browser-brand {
+  color: inherit;
+  text-decoration: none;
+}
+.browser-player-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+}
+.browser-player-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-player-name small {
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #8e9c9d;
+}
+.browser-drop {
+  position: relative;
+}
+.browser-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.browser-drop:focus-within {
+  outline: 2px solid #95d5c1;
+  outline-offset: 4px;
+}
+.browser-drop:has(input:disabled) {
+  opacity: 0.6;
+}
+.app-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.settings-card p {
+  color: #a6b2af;
+  line-height: 1.7;
+}
+.evidence-link {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.player-actions {
+  padding: 20px;
+}
+.player-actions p {
+  color: #8e9c9d;
+  font-size: 12px;
+  text-align: center;
+}
+.player-list {
+  max-height: 330px;
+  overflow: auto;
+}
+.player-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 20px;
+  min-height: 64px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.player-row.selected {
+  background: #243530;
+}
+.player-row:hover {
+  background: #1d2a29;
+}

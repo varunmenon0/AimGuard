@@ -42,6 +42,11 @@ jobs:
       - run: npm run build
         working-directory: ui
       - run: git diff --exit-code -- ui/dist
+      - run: npm run test:browser
+        working-directory: ui
+      - run: npm run build:browser
+        working-directory: ui
+      - run: git diff --exit-code -- website/app
   packaged-install:
     strategy:
       fail-fast: false

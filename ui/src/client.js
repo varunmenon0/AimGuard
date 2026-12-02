@@ -1,9 +1,14 @@
 let sessionToken = "";
+let transport = null;
+export const setApiTransport = (handler) => {
+  transport = handler;
+};
 export const setSessionToken = (value) => {
   sessionToken = value;
 };
 export const getSessionToken = () => sessionToken;
 export async function api(path, options = {}) {
+  if (transport) return transport(path, options);
   const response = await fetch(path, {
     ...options,
     headers: {
