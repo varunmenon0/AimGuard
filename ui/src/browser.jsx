@@ -299,6 +299,36 @@ function App() {
                   is running.
                 </div>
               </div>
+              <section className="panel sample-panel">
+                <div>
+                  <strong>Try a flagged example</strong>
+                  <p>
+                    Download the sample, choose Add replay, then Analyze all players to
+                    explore its review flags and aim curves.
+                  </p>
+                  <small>
+                    134 MiB · XGuardian public research replay · Previously inspected
+                    example selected because it flags. A flag is not proof of active
+                    aimbot use.
+                  </small>
+                </div>
+                <div className="sample-actions">
+                  <a
+                    className="button primary"
+                    href="https://github.com/varunmenon0/AimGuard/releases/download/browser-sample-v1/AimGuard-flagged-sample.dem"
+                  >
+                    Download sample .dem
+                  </a>
+                  <a
+                    className="text-button"
+                    href="https://github.com/varunmenon0/AimGuard/releases/tag/browser-sample-v1"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Source, attribution and GPL license
+                  </a>
+                </div>
+              </section>
               <div className="work-grid">
                 <section className="panel library-panel">
                   <div className="panel-heading">

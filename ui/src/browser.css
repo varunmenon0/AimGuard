@@ -83,3 +83,38 @@
 .player-row:hover {
   background: #1d2a29;
 }
+
+.sample-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.sample-panel p {
+  color: #a6b2af;
+  max-width: 600px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.sample-panel small {
+  color: #899a96;
+  line-height: 1.5;
+  display: block;
+  max-width: 650px;
+}
+.sample-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.sample-actions a {
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .sample-panel {
+    flex-direction: column;
+  }
+}
