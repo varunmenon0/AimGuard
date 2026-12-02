@@ -12,6 +12,7 @@ import {
   Info,
 } from "lucide-react";
 import { api, importReplay } from "./browser-store.js";
+import { SAMPLE, sampleFile } from "./browser-sample.js";
 import { exportEvidence } from "./browser-export.js";
 import { bytes, setApiTransport } from "./client.js";
 import { Spinner, Empty } from "./components.jsx";
@@ -23,6 +24,7 @@ import "./browser.css";
 setApiTransport(api);
 function App() {
   const importController = useRef(null);
+  const sampleLoaded = useRef(false);
   const [boot, setBoot] = useState(null),
     [error, setError] = useState(""),
     [toast, setToast] = useState(""),
@@ -43,7 +45,7 @@ function App() {
       api("/api/jobs"),
       api("/api/matches"),
     ]);
-    setReplays([...r]);
+    setReplays(r.some((x) => x.id === SAMPLE.id) ? [...r] : [SAMPLE, ...r]);
     setJobs([...j]);
     setMatches(m);
   };
@@ -79,6 +81,10 @@ function App() {
     setPage("workspace");
   };
   const choose = (r) => {
+    if (r.id === SAMPLE.id && !sampleLoaded.current) {
+      void loadSample();
+      return;
+    }
     setSelected(r.id);
     setPlayer(r.metadata.players[0]?.steamid || "");
     setActiveId(null);
@@ -97,10 +103,29 @@ function App() {
       choose(r);
       setImporting(false);
       setPage("workspace");
+      return true;
+    } catch (e) {
+      if (e.name !== "AbortError") setToast(e.message);
+      return false;
+    } finally {
+      setReading("");
+    }
+  };
+  const loadSample = async () => {
+    const controller = new AbortController();
+    importController.current = controller;
+    setImporting(true);
+    setReading("Opening the included sample… First load downloads 109 MiB.");
+    try {
+      const file = await sampleFile(controller.signal);
+      if (controller.signal.aborted) return;
+      sampleLoaded.current = true;
+      if (!(await importFile(file))) sampleLoaded.current = false;
     } catch (e) {
       if (e.name !== "AbortError") setToast(e.message);
     } finally {
       setReading("");
+      setImporting(false);
     }
   };
   const start = async (all = false) => {
@@ -301,33 +326,24 @@ function App() {
               </div>
               <section className="panel sample-panel">
                 <div>
-                  <strong>Try a flagged example</strong>
+                  <strong>Try the included flagged replay</strong>
                   <p>
-                    Download the sample, choose Add replay, then Analyze all players to
-                    explore its review flags and aim curves.
+                    Select the sample in the library, then Analyze all players to explore
+                    its review flags and aim curves. No file selection needed.
                   </p>
                   <small>
-                    134 MiB · XGuardian public research replay · Previously inspected
-                    example selected because it flags. A flag is not proof of active
-                    aimbot use.
+                    First load: 109 MiB · Previously inspected XGuardian example selected
+                    because it flags. A review flag is not proof of active aimbot use.
                   </small>
                 </div>
-                <div className="sample-actions">
-                  <a
-                    className="button primary"
-                    href="https://github.com/varunmenon0/AimGuard/releases/download/browser-sample-v1/AimGuard-flagged-sample.dem"
-                  >
-                    Download sample .dem
-                  </a>
-                  <a
-                    className="text-button"
-                    href="https://github.com/varunmenon0/AimGuard/releases/tag/browser-sample-v1"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Source, attribution and GPL license
-                  </a>
-                </div>
+                <a
+                  className="text-button"
+                  href="/samples/ATTRIBUTION.txt"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Sample source and license
+                </a>
               </section>
               <div className="work-grid">
                 <section className="panel library-panel">

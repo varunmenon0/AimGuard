@@ -1,0 +1,9 @@
+XGuardian: Towards Explainable and Generalized AI Anti-Cheat on FPS Games
+Jiayi Zhang, Chenxin Sun, Chenxiong Qian, University of Hong Kong
+Source: https://zenodo.org/records/17845614
+Artifact: Experiments/5.10_User_Study_(addtional_evaluation)/1A
+Original file: g161-n-20240105041702228494424_de_inferno.dem
+Unmodified recording; filename simplified.
+SHA-256: 10a6707ae9424f48d36712cbafb506ee435af229f1b42b9542af26cc9ac8faa4
+GPL-3.0-or-later as specified by source artifact; see COPYING.txt. AimGuard code remains separately MIT licensed.
+Previously inspected development example deliberately selected because AimGuard flags it; not an independent accuracy test. Source labels are match-level, not active-aimbot annotations. Original public player identities remain in the file.
